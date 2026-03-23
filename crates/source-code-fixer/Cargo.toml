@@ -6,6 +6,7 @@ version.workspace = true
 
 [dependencies]
 txtnode = { path = "../txtnode" }
+serde = { workspace = true }
 
 [lints]
 workspace = true

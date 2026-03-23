@@ -1,6 +1,8 @@
+use serde::{Deserialize, Serialize};
+
 const BOM: &str = "\u{FEFF}";
 
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct FixCommand {
     /// Byte offset range [start, end)
     pub range: [usize; 2],
