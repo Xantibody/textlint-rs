@@ -1,0 +1,17 @@
+[package]
+name = "textlint-core"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+txtnode = { path = "../txtnode" }
+kernel = { path = "../kernel" }
+config = { path = "../config" }
+parser-text = { path = "../parser-text" }
+parser-markdown = { path = "../parser-markdown" }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

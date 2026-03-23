@@ -5,11 +5,8 @@ license.workspace = true
 version.workspace = true
 
 [dependencies]
-txtnode = { path = "../txtnode" }
+textlint-core = { path = "../core" }
 kernel = { path = "../kernel" }
-parser-text = { path = "../parser-text" }
-parser-markdown = { path = "../parser-markdown" }
-config = { path = "../config" }
 clap = { workspace = true }
 owo-colors = { workspace = true }
 serde_json = { workspace = true }

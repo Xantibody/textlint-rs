@@ -1,13 +1,10 @@
 mod formatter;
-mod rules;
 
 use std::path::Path;
 use std::process::ExitCode;
 
 use clap::Parser;
-use kernel::{SeverityLevel, TextlintKernel, TextlintPlugin};
-use parser_markdown::MarkdownPlugin;
-use parser_text::TextPlugin;
+use textlint_core::KernelBuilder;
 
 #[derive(Parser)]
 #[command(name = "textlint-rs", about = "Rust implementation of textlint")]
@@ -40,58 +37,21 @@ fn main() -> ExitCode {
         return ExitCode::from(2);
     }
 
-    // Determine rules
-    let mut rule_entries: Vec<(
-        Box<dyn kernel::TextlintRule>,
-        SeverityLevel,
-        Option<serde_json::Value>,
-    )> = Vec::new();
-
+    let mut builder = KernelBuilder::new();
     if let Some(config_path) = &cli.config {
-        match config::load_config(Path::new(config_path)) {
-            Ok(cfg) => {
-                for (name, rule_config) in &cfg.rules {
-                    if !rule_config.is_enabled() {
-                        continue;
-                    }
-                    if let Some(rule) = rules::get_builtin_rule(name) {
-                        rule_entries.push((rule, rule_config.severity(), rule_config.options()));
-                    } else {
-                        eprintln!("Warning: unknown rule '{name}'");
-                    }
-                }
-            }
-            Err(e) => {
-                eprintln!("Error loading config: {e}");
-                return ExitCode::from(2);
-            }
-        }
+        builder = builder.config(Path::new(config_path));
+    }
+    for name in &cli.rule {
+        builder = builder.rule(name);
     }
 
-    // Add CLI-specified rules
-    for name in &cli.rule {
-        // Skip if already loaded from config
-        if rule_entries.iter().any(|(r, _, _)| r.meta().id == *name) {
-            continue;
-        }
-        if let Some(rule) = rules::get_builtin_rule(name) {
-            rule_entries.push((rule, SeverityLevel::Error, None));
-        } else {
-            eprintln!("Error: unknown rule '{name}'");
+    let kernel = match builder.build() {
+        Ok(k) => k,
+        Err(e) => {
+            eprintln!("Error: {e}");
             return ExitCode::from(2);
         }
-    }
-
-    if rule_entries.is_empty() {
-        eprintln!("Error: No rules specified. Use --rule or --config.");
-        return ExitCode::from(2);
-    }
-
-    // Set up plugins
-    let plugins: Vec<Box<dyn TextlintPlugin>> =
-        vec![Box::new(MarkdownPlugin), Box::new(TextPlugin)];
-
-    let kernel = TextlintKernel::new(plugins, rule_entries);
+    };
 
     let mut has_errors = false;
     let mut all_results = Vec::new();
@@ -143,7 +103,6 @@ fn main() -> ExitCode {
         }
     }
 
-    // Output results
     let output = match cli.format.as_str() {
         "json" => formatter::format_json(&all_results),
         _ => formatter::format_stylish(&all_results),

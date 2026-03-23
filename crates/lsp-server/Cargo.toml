@@ -1,0 +1,17 @@
+[package]
+name = "lsp-server"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+textlint-core = { path = "../core" }
+kernel = { path = "../kernel" }
+tower-lsp = { workspace = true }
+tokio = { workspace = true }
+dashmap = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true

@@ -7,7 +7,10 @@ members = [
     "crates/parser-text",
     "crates/parser-markdown",
     "crates/config",
+    "crates/core",
     "crates/cli",
+    "crates/mcp-server",
+    "crates/lsp-server",
 ]
 
 [workspace.package]
@@ -22,6 +25,10 @@ thiserror = "2"
 pulldown-cmark = { version = "0.12", features = ["simd"] }
 clap = { version = "4", features = ["derive"] }
 owo-colors = "4"
+tokio = { version = "1", features = ["full"] }
+tower-lsp = "0.20"
+dashmap = "6"
+rmcp = { version = "0.1", features = ["transport-io", "server"] }
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "warn"
