@@ -1,0 +1,15 @@
+[package]
+name = "kernel"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+txtnode = { path = "../txtnode" }
+source-code-fixer = { path = "../source-code-fixer" }
+serde = { workspace = true }
+serde_json = { workspace = true }
+thiserror = { workspace = true }
+
+[lints]
+workspace = true

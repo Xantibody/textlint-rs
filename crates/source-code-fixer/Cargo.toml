@@ -1,0 +1,11 @@
+[package]
+name = "source-code-fixer"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+txtnode = { path = "../txtnode" }
+
+[lints]
+workspace = true

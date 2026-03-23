@@ -1,0 +1,12 @@
+[package]
+name = "parser-text"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+txtnode = { path = "../txtnode" }
+kernel = { path = "../kernel" }
+
+[lints]
+workspace = true

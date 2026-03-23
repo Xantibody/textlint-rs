@@ -1,0 +1,13 @@
+[package]
+name = "parser-markdown"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+txtnode = { path = "../txtnode" }
+kernel = { path = "../kernel" }
+pulldown-cmark = { workspace = true }
+
+[lints]
+workspace = true

@@ -1,0 +1,18 @@
+[package]
+name = "cli"
+edition.workspace = true
+license.workspace = true
+version.workspace = true
+
+[dependencies]
+txtnode = { path = "../txtnode" }
+kernel = { path = "../kernel" }
+parser-text = { path = "../parser-text" }
+parser-markdown = { path = "../parser-markdown" }
+config = { path = "../config" }
+clap = { workspace = true }
+owo-colors = { workspace = true }
+serde_json = { workspace = true }
+
+[lints]
+workspace = true
