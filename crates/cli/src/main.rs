@@ -27,6 +27,10 @@ struct Cli {
     /// Rules to enable (repeatable)
     #[arg(long, short)]
     rule: Vec<String>,
+
+    /// Only show summary (error/warning counts)
+    #[arg(long, short)]
+    quiet: bool,
 }
 
 fn main() -> ExitCode {
@@ -103,9 +107,15 @@ fn main() -> ExitCode {
         }
     }
 
-    let output = match cli.format.as_str() {
-        "json" => formatter::format_json(&all_results),
-        _ => formatter::format_stylish(&all_results),
+    let output = if cli.quiet {
+        formatter::format_quiet(&all_results)
+    } else {
+        match cli.format.as_str() {
+            "json" => formatter::format_json(&all_results),
+            "github" => formatter::format_github(&all_results),
+            "sarif" => formatter::format_sarif(&all_results),
+            _ => formatter::format_stylish(&all_results),
+        }
     };
 
     if !output.is_empty() {
