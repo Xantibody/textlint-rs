@@ -6,7 +6,7 @@ use crate::source_code::TextlintSourceCode;
 use crate::source_location::SourceLocation;
 use crate::TextlintMessage;
 
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, serde::Serialize, serde::Deserialize)]
 pub struct RuleMeta {
     pub id: String,
     pub description: String,
