@@ -21,3 +21,6 @@ target
 /target
 
 # .mcp.json
+
+# Example projects (reference only, not part of this repo)
+example/
